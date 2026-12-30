@@ -1,0 +1,3194 @@
+{
+  "origin": "Meko 1.20261215.0 · local capture",
+  "setup": [
+    {
+      "system": "Meko",
+      "tool": "conversation_create",
+      "ms": 6.22,
+      "purpose": "Open an isolated run"
+    },
+    {
+      "system": "Meko",
+      "tool": "datapack_create",
+      "ms": 2.97,
+      "purpose": "Separate this trip from all other runs"
+    },
+    {
+      "system": "Meko",
+      "tool": "conversation_create",
+      "ms": 2.29,
+      "purpose": "Open Intake history"
+    },
+    {
+      "system": "Meko",
+      "tool": "conversation_create",
+      "ms": 2.82,
+      "purpose": "Open Planner history"
+    },
+    {
+      "system": "Meko",
+      "tool": "conversation_create",
+      "ms": 1.93,
+      "purpose": "Open Dispatcher history"
+    },
+    {
+      "system": "Meko",
+      "tool": "knowledgebase_upload_file",
+      "ms": 9.19,
+      "purpose": "Index the airport policy"
+    },
+    {
+      "system": "Meko",
+      "tool": "knowledgebase_document_status",
+      "ms": 5.48,
+      "purpose": "Wait for searchable policy"
+    },
+    {
+      "system": "Meko",
+      "tool": "memory_add",
+      "ms": 71,
+      "purpose": "Share traveller settings with the planner"
+    }
+  ],
+  "rows": [
+    {
+      "decision": {
+        "action": "set",
+        "after": 1799708700000,
+        "before": null,
+        "calc": {
+          "arrive": 1799712300000,
+          "desk": 1799712300000,
+          "flight": 1799712300000,
+          "leave": 1799708700000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": null,
+        "check": {
+          "accepted": true,
+          "code": "booked",
+          "explanation": "The ticket sets takeoff, check-in and the planned drive."
+        },
+        "delivery": "One reminder scheduled for 08:05.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "A ticket sets the first reminder",
+          "id": "R01",
+          "patch": {},
+          "received": "2027-01-12T06:55:00+09:00",
+          "reported": "2027-01-12T06:55:00+09:00",
+          "service": "RM 204",
+          "source": "ticket"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "key": "2027-01-12/RM 204/R01/set/1799708700000",
+        "status": "scheduled",
+        "why": "Both arrival deadlines are 09:05. Allow 60 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799708700000,
+        "clocks": {
+          "cutoff": "2027-01-12T06:55:00+09:00",
+          "departure": "2027-01-12T06:55:00+09:00",
+          "travel": "2027-01-12T06:55:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "last": "R01",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.96,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.292,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.3,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 7.76,
+          "purpose": "Intake records decision 1"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.89,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 58.05,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 35.47,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.762,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.38,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.67,
+          "purpose": "Planner records decision 1"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.09,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.649,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.43,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.07,
+          "purpose": "Dispatcher records decision 1"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.45,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The ticket sets takeoff, check-in and the planned drive."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:05. Desk target 09:05. Arrive by 09:05 after a 60 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "Both arrival deadlines are 09:05. Allow 60 minutes for the drive. One reminder scheduled for 08:05."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799708700000,
+        "before": 1799708700000,
+        "calc": {
+          "arrive": 1799712300000,
+          "desk": 1799712300000,
+          "flight": 1799715900000,
+          "leave": 1799708700000,
+          "limit": "desk",
+          "risk": 60
+        },
+        "change": 0,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "Flight delayed by one hour",
+          "id": "R02",
+          "patch": {
+            "departure": "2027-01-12T13:05:00+09:00"
+          },
+          "received": "2027-01-12T07:01:00+09:00",
+          "reported": "2027-01-12T07:01:00+09:00",
+          "service": "RM 204",
+          "source": "airline"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "Check-in still needs you there by 09:05. Allow 60 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799708700000,
+        "clocks": {
+          "cutoff": "2027-01-12T06:55:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T06:55:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "last": "R02",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.34,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.162,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.86,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.73,
+          "purpose": "Intake records decision 2"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.69,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 23.07,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 27.48,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.135,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.38,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.11,
+          "purpose": "Planner records decision 2"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 7.35,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.356,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.41,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.53,
+          "purpose": "Dispatcher records decision 2"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.35,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 09:05. Arrive by 09:05 after a 60 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "Check-in still needs you there by 09:05. Allow 60 minutes for the drive. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "later",
+        "after": 1799712300000,
+        "before": 1799708700000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799712300000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": 60,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The airport report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Replace the previous reminder. 60 min later.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "A later check-in deadline",
+          "id": "R03",
+          "patch": {
+            "cutoff": "2027-01-12T10:15:00+09:00"
+          },
+          "received": "2027-01-12T07:03:00+09:00",
+          "reported": "2027-01-12T07:03:00+09:00",
+          "service": "RM 204",
+          "source": "airport"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "key": "2027-01-12/RM 204/R03/later/1799712300000",
+        "status": "scheduled",
+        "why": "Both arrival deadlines are 10:05. Allow 60 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799712300000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T06:55:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 60
+        },
+        "last": "R03",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.98,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.03,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.98,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.69,
+          "purpose": "Intake records decision 3"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.66,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 20.85,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 24.93,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.058,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.55,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.34,
+          "purpose": "Planner records decision 3"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 13.18,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.324,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.82,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.98,
+          "purpose": "Dispatcher records decision 3"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.9,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The airport report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 60 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "Both arrival deadlines are 10:05. Allow 60 minutes for the drive. Replace the previous reminder. 60 min later."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "earlier",
+        "after": 1799710800000,
+        "before": 1799712300000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799710800000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": -25,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Replace the previous reminder. 25 min earlier.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "Traffic adds 25 minutes",
+          "id": "R04",
+          "patch": {
+            "travel": 85
+          },
+          "received": "2027-01-12T07:05:00+09:00",
+          "reported": "2027-01-12T07:05:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": "2027-01-12/RM 204/R04/earlier/1799710800000",
+        "status": "scheduled",
+        "why": "Both arrival deadlines are 10:05. Allow 85 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799710800000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R04",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.78,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.03,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.88,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.12,
+          "purpose": "Intake records decision 4"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.4,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 22.07,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 24.56,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.082,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.67,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.33,
+          "purpose": "Planner records decision 4"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 6.4,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.189,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.72,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.97,
+          "purpose": "Dispatcher records decision 4"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.09,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "Both arrival deadlines are 10:05. Allow 85 minutes for the drive. Replace the previous reminder. 25 min earlier."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799710800000,
+        "before": 1799710800000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799710800000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "duplicate",
+          "explanation": "This is the identical notice again. Its first delivery already counted."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "The same traffic notice arrives again",
+          "id": "R04",
+          "patch": {
+            "travel": 85
+          },
+          "received": "2027-01-12T07:06:00+09:00",
+          "reported": "2027-01-12T07:05:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "This is the identical notice again. Its first delivery already counted."
+      },
+      "state": {
+        "alarm": 1799710800000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R04",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.67,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.203,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.17,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.81,
+          "purpose": "Intake records decision 5"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.81,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 22.41,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 22.86,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.273,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.5,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.37,
+          "purpose": "Planner records decision 5"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.01,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.301,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.58,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.39,
+          "purpose": "Dispatcher records decision 5"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.69,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "This is the identical notice again. Its first delivery already counted."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "This is the identical notice again. Its first delivery already counted. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799710800000,
+        "before": 1799710800000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799710800000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "older",
+          "explanation": "A newer or equally recent report already sets this field."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "An old forecast resurfaces",
+          "id": "R05",
+          "patch": {
+            "travel": 47
+          },
+          "received": "2027-01-12T07:08:00+09:00",
+          "reported": "2027-01-12T07:04:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "A newer or equally recent report already sets this field."
+      },
+      "state": {
+        "alarm": 1799710800000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R04",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.51,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.059,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.58,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.59,
+          "purpose": "Intake records decision 6"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.29,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 21.56,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 28.24,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.035,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.86,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.13,
+          "purpose": "Planner records decision 6"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.83,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.04,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 12.82,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.09,
+          "purpose": "Dispatcher records decision 6"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.94,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "A newer or equally recent report already sets this field."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "A newer or equally recent report already sets this field. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799710800000,
+        "before": 1799710800000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799710800000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "wrong-trip",
+          "explanation": "This notice belongs to another trip. Both the flight number and date must match."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-13",
+          "headline": "Another date, same flight number",
+          "id": "R06",
+          "patch": {
+            "departure": "2027-01-12T14:00:00+09:00"
+          },
+          "received": "2027-01-12T07:09:00+09:00",
+          "reported": "2027-01-12T07:09:00+09:00",
+          "service": "RM 204",
+          "source": "airline"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "This notice belongs to another trip. Both the flight number and date must match."
+      },
+      "state": {
+        "alarm": 1799710800000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R04",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.84,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.015,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.28,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.67,
+          "purpose": "Intake records decision 7"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.6,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 28.12,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 33.07,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.061,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.22,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.6,
+          "purpose": "Planner records decision 7"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 8.66,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.175,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.92,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.41,
+          "purpose": "Dispatcher records decision 7"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.55,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "This notice belongs to another trip. Both the flight number and date must match."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "This notice belongs to another trip. Both the flight number and date must match. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799710800000,
+        "before": 1799710800000,
+        "calc": {
+          "arrive": 1799715900000,
+          "desk": 1799715900000,
+          "flight": 1799715900000,
+          "leave": 1799710800000,
+          "limit": "both",
+          "risk": 0
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "source",
+          "explanation": "The source cannot change this field. Only a verified feed can move this reminder."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "Someone posts a gate rumour",
+          "id": "R07",
+          "patch": {
+            "departure": "2027-01-12T16:10:00+09:00"
+          },
+          "received": "2027-01-12T07:10:00+09:00",
+          "reported": "2027-01-12T07:10:00+09:00",
+          "service": "RM 204",
+          "source": "social"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "The source cannot change this field. Only a verified feed can move this reminder."
+      },
+      "state": {
+        "alarm": 1799710800000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:01:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T13:05:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R04",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.72,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.022,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.26,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 4.03,
+          "purpose": "Intake records decision 8"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.75,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 28.26,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 30.78,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.063,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.98,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.97,
+          "purpose": "Planner records decision 8"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 11.82,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.048,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.56,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.11,
+          "purpose": "Dispatcher records decision 8"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.9,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The source cannot change this field. Only a verified feed can move this reminder."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 10:05. Desk target 10:05. Arrive by 10:05 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The source cannot change this field. Only a verified feed can move this reminder. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "earlier",
+        "after": 1799709600000,
+        "before": 1799710800000,
+        "calc": {
+          "arrive": 1799714700000,
+          "desk": 1799715900000,
+          "flight": 1799714700000,
+          "leave": 1799709600000,
+          "limit": "flight",
+          "risk": 0
+        },
+        "change": -20,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Replace the previous reminder. 20 min earlier.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "Part of the delay is recovered",
+          "id": "R08",
+          "patch": {
+            "departure": "2027-01-12T12:45:00+09:00"
+          },
+          "received": "2027-01-12T07:12:00+09:00",
+          "reported": "2027-01-12T07:12:00+09:00",
+          "service": "RM 204",
+          "source": "airline"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": "2027-01-12/RM 204/R08/earlier/1799709600000",
+        "status": "scheduled",
+        "why": "The three-hour buffer puts arrival at 09:45. Allow 85 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799709600000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R08",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.67,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.043,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.56,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.64,
+          "purpose": "Intake records decision 9"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.85,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 20.13,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 34.11,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.074,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.93,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.27,
+          "purpose": "Planner records decision 9"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 6.11,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.311,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 6.01,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.87,
+          "purpose": "Dispatcher records decision 9"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 8.01,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 10:05. Arrive by 09:45 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The three-hour buffer puts arrival at 09:45. Allow 85 minutes for the drive. Replace the previous reminder. 20 min earlier."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799709600000,
+        "before": 1799709600000,
+        "calc": {
+          "arrive": 1799714700000,
+          "desk": 1799715900000,
+          "flight": 1799714700000,
+          "leave": 1799709600000,
+          "limit": "flight",
+          "risk": 0
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "expired",
+          "explanation": "This notice was already 22 minutes old. The limit is 15 minutes."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "A new desk notice has expired",
+          "id": "R09",
+          "patch": {
+            "cutoff": "2027-01-12T09:10:00+09:00"
+          },
+          "received": "2027-01-12T07:13:00+09:00",
+          "reported": "2027-01-12T06:51:00+09:00",
+          "service": "RM 204",
+          "source": "airport"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "This notice was already 22 minutes old. The limit is 15 minutes."
+      },
+      "state": {
+        "alarm": 1799709600000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:05:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 85
+        },
+        "last": "R08",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 6.78,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.035,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.98,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.19,
+          "purpose": "Intake records decision 10"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.34,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 26.5,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 39.76,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.037,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.61,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 6.38,
+          "purpose": "Planner records decision 10"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 6.75,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.04,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 7.45,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.66,
+          "purpose": "Dispatcher records decision 10"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.67,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "This notice was already 22 minutes old. The limit is 15 minutes."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 10:05. Arrive by 09:45 after a 85 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "This notice was already 22 minutes old. The limit is 15 minutes. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "later",
+        "after": 1799711400000,
+        "before": 1799709600000,
+        "calc": {
+          "arrive": 1799714700000,
+          "desk": 1799715900000,
+          "flight": 1799714700000,
+          "leave": 1799711400000,
+          "limit": "flight",
+          "risk": 0
+        },
+        "change": 30,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Replace the previous reminder. 30 min later.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "The drive gets shorter",
+          "id": "R10",
+          "patch": {
+            "travel": 55
+          },
+          "received": "2027-01-12T07:14:00+09:00",
+          "reported": "2027-01-12T07:14:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "key": "2027-01-12/RM 204/R10/later/1799711400000",
+        "status": "scheduled",
+        "why": "The three-hour buffer puts arrival at 09:45. Allow 55 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799711400000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:03:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:14:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T10:15:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "last": "R10",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.16,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.02,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.69,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.65,
+          "purpose": "Intake records decision 11"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.02,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 25.71,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 18.44,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.049,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.46,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.46,
+          "purpose": "Planner records decision 11"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.16,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.256,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.57,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.65,
+          "purpose": "Dispatcher records decision 11"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.73,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 10:05. Arrive by 09:45 after a 55 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The three-hour buffer puts arrival at 09:45. Allow 55 minutes for the drive. Replace the previous reminder. 30 min later."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "earlier",
+        "after": 1799710500000,
+        "before": 1799711400000,
+        "calc": {
+          "arrive": 1799713800000,
+          "desk": 1799713800000,
+          "flight": 1799714700000,
+          "leave": 1799710500000,
+          "limit": "desk",
+          "risk": 15
+        },
+        "change": -15,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The airport report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Replace the previous reminder. 15 min earlier.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "The desk will close earlier",
+          "id": "R11",
+          "patch": {
+            "cutoff": "2027-01-12T09:40:00+09:00"
+          },
+          "received": "2027-01-12T07:15:00+09:00",
+          "reported": "2027-01-12T07:15:00+09:00",
+          "service": "RM 204",
+          "source": "airport"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "key": "2027-01-12/RM 204/R11/earlier/1799710500000",
+        "status": "scheduled",
+        "why": "Check-in still needs you there by 09:30. Allow 55 minutes for the drive."
+      },
+      "state": {
+        "alarm": 1799710500000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:14:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "last": "R11",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.76,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.045,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.84,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.29,
+          "purpose": "Intake records decision 12"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 1.83,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 24.25,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 17.33,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.062,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.08,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.05,
+          "purpose": "Planner records decision 12"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 8.1,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.192,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.26,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.07,
+          "purpose": "Dispatcher records decision 12"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.59,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The airport report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 09:30. Arrive by 09:30 after a 55 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "Check-in still needs you there by 09:30. Allow 55 minutes for the drive. Replace the previous reminder. 15 min earlier."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": 1799710500000,
+        "before": 1799710500000,
+        "calc": {
+          "arrive": 1799713800000,
+          "desk": 1799713800000,
+          "flight": 1799714700000,
+          "leave": 1799710500000,
+          "limit": "desk",
+          "risk": 15
+        },
+        "change": 0,
+        "check": {
+          "accepted": false,
+          "code": "missing",
+          "explanation": "The update contains no usable value. Keep the last verified one."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "No new desk deadline supplied",
+          "id": "R12",
+          "patch": {
+            "cutoff": null
+          },
+          "received": "2027-01-12T07:16:00+09:00",
+          "reported": "2027-01-12T07:16:00+09:00",
+          "service": "RM 204",
+          "source": "airport"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "key": null,
+        "status": "scheduled",
+        "why": "The update contains no usable value. Keep the last verified one."
+      },
+      "state": {
+        "alarm": 1799710500000,
+        "clocks": {
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:14:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 55
+        },
+        "last": "R11",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]"
+        },
+        "status": "scheduled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.59,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.02,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.51,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.46,
+          "purpose": "Intake records decision 13"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.25,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 25.12,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 21.57,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.042,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.64,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.39,
+          "purpose": "Planner records decision 13"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.3,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.074,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.06,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.62,
+          "purpose": "Dispatcher records decision 13"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.21,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The update contains no usable value. Keep the last verified one."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 09:30. Arrive by 09:30 after a 55 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The update contains no usable value. Keep the last verified one. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "now",
+        "after": null,
+        "before": 1799710500000,
+        "calc": {
+          "arrive": 1799713800000,
+          "desk": 1799713800000,
+          "flight": 1799714700000,
+          "leave": 1799705400000,
+          "limit": "desk",
+          "risk": 15
+        },
+        "change": null,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "One immediate alert replaces the scheduled reminder.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "A closure makes leaving urgent",
+          "id": "R13",
+          "patch": {
+            "travel": 140
+          },
+          "received": "2027-01-12T07:17:00+09:00",
+          "reported": "2027-01-12T07:17:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 140
+        },
+        "key": "2027-01-12/RM 204/R13/now/",
+        "status": "urgent",
+        "why": "The safe departure time was 07:10. It has passed. Leave now."
+      },
+      "state": {
+        "alarm": null,
+        "clocks": {
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:17:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 140
+        },
+        "last": "R13",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]",
+          "R13": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:17:00+09:00\",[[\"travel\",140]]]"
+        },
+        "status": "urgent"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.51,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.023,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.33,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.62,
+          "purpose": "Intake records decision 14"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.1,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 28.22,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 16.67,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.082,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.96,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.55,
+          "purpose": "Planner records decision 14"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.22,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.263,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.42,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.89,
+          "purpose": "Dispatcher records decision 14"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.75,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 09:30. Arrive by 09:30 after a 140 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The safe departure time was 07:10. It has passed. Leave now. One immediate alert replaces the scheduled reminder."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": null,
+        "before": null,
+        "calc": {
+          "arrive": 1799713800000,
+          "desk": 1799713800000,
+          "flight": 1799714700000,
+          "leave": 1799705220000,
+          "limit": "desk",
+          "risk": 15
+        },
+        "change": null,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "The closure continues",
+          "id": "R14",
+          "patch": {
+            "travel": 143
+          },
+          "received": "2027-01-12T07:18:00+09:00",
+          "reported": "2027-01-12T07:18:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "key": null,
+        "status": "urgent",
+        "why": "The safe departure time was 07:07. The immediate alert was already sent."
+      },
+      "state": {
+        "alarm": null,
+        "clocks": {
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:18:00+09:00"
+        },
+        "facts": {
+          "cancelled": false,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "last": "R14",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]",
+          "R13": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:17:00+09:00\",[[\"travel\",140]]]",
+          "R14": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:18:00+09:00\",[[\"travel\",143]]]"
+        },
+        "status": "urgent"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.01,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.043,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.89,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.16,
+          "purpose": "Intake records decision 15"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.63,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 23.15,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 22.25,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.054,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.95,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.94,
+          "purpose": "Planner records decision 15"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 3.56,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.181,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.29,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 3.11,
+          "purpose": "Dispatcher records decision 15"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.54,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The roads report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "Flight target 09:45. Desk target 09:30. Arrive by 09:30 after a 143 min drive."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The safe departure time was 07:07. The immediate alert was already sent. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "stop",
+        "after": null,
+        "before": null,
+        "calc": null,
+        "change": null,
+        "check": {
+          "accepted": true,
+          "code": "verified",
+          "explanation": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        "delivery": "Cancellation sent once to the simulator.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "The airline cancels the flight",
+          "id": "R15",
+          "patch": {
+            "cancelled": true
+          },
+          "received": "2027-01-12T07:19:00+09:00",
+          "reported": "2027-01-12T07:19:00+09:00",
+          "service": "RM 204",
+          "source": "airline"
+        },
+        "facts": {
+          "cancelled": true,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "key": "2027-01-12/RM 204/R15/stop/",
+        "status": "cancelled",
+        "why": "The airline cancelled the flight. Retire the reminder and send one cancellation notice."
+      },
+      "state": {
+        "alarm": null,
+        "clocks": {
+          "cancelled": "2027-01-12T07:19:00+09:00",
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:18:00+09:00"
+        },
+        "facts": {
+          "cancelled": true,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "last": "R15",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]",
+          "R13": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:17:00+09:00\",[[\"travel\",140]]]",
+          "R14": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:18:00+09:00\",[[\"travel\",143]]]",
+          "R15": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:19:00+09:00\",[[\"cancelled\",true]]]"
+        },
+        "status": "cancelled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.01,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.038,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.67,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 1.58,
+          "purpose": "Intake records decision 16"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.22,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 32.96,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 35.89,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.067,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.59,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.2,
+          "purpose": "Planner records decision 16"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 11.62,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.032,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.98,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.7,
+          "purpose": "Dispatcher records decision 16"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.85,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "The airline report matches the trip and date. It was 0 min old on receipt."
+        },
+        {
+          "role": "Planner",
+          "note": "The service is cancelled. No arrival target remains."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "The airline cancelled the flight. Retire the reminder and send one cancellation notice. Cancellation sent once to the simulator."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    },
+    {
+      "decision": {
+        "action": "keep",
+        "after": null,
+        "before": null,
+        "calc": null,
+        "change": null,
+        "check": {
+          "accepted": false,
+          "code": "closed",
+          "explanation": "This trip is cancelled. A traffic update cannot restart it."
+        },
+        "delivery": "No second alert.",
+        "event": {
+          "date": "2027-01-12",
+          "headline": "A late road update comes in",
+          "id": "R16",
+          "patch": {
+            "travel": 50
+          },
+          "received": "2027-01-12T07:20:00+09:00",
+          "reported": "2027-01-12T07:20:00+09:00",
+          "service": "RM 204",
+          "source": "roads"
+        },
+        "facts": {
+          "cancelled": true,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "key": null,
+        "status": "cancelled",
+        "why": "This trip is cancelled. A traffic update cannot restart it."
+      },
+      "state": {
+        "alarm": null,
+        "clocks": {
+          "cancelled": "2027-01-12T07:19:00+09:00",
+          "cutoff": "2027-01-12T07:15:00+09:00",
+          "departure": "2027-01-12T07:12:00+09:00",
+          "travel": "2027-01-12T07:18:00+09:00"
+        },
+        "facts": {
+          "cancelled": true,
+          "cutoff": "2027-01-12T09:40:00+09:00",
+          "date": "2027-01-12",
+          "departure": "2027-01-12T12:45:00+09:00",
+          "service": "RM 204",
+          "travel": 143
+        },
+        "last": "R15",
+        "seen": {
+          "R01": "[\"RM 204\",\"2027-01-12\",\"ticket\",\"2027-01-12T06:55:00+09:00\",[]]",
+          "R02": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:01:00+09:00\",[[\"departure\",\"2027-01-12T13:05:00+09:00\"]]]",
+          "R03": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:03:00+09:00\",[[\"cutoff\",\"2027-01-12T10:15:00+09:00\"]]]",
+          "R04": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:05:00+09:00\",[[\"travel\",85]]]",
+          "R08": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:12:00+09:00\",[[\"departure\",\"2027-01-12T12:45:00+09:00\"]]]",
+          "R10": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:14:00+09:00\",[[\"travel\",55]]]",
+          "R11": "[\"RM 204\",\"2027-01-12\",\"airport\",\"2027-01-12T07:15:00+09:00\",[[\"cutoff\",\"2027-01-12T09:40:00+09:00\"]]]",
+          "R13": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:17:00+09:00\",[[\"travel\",140]]]",
+          "R14": "[\"RM 204\",\"2027-01-12\",\"roads\",\"2027-01-12T07:18:00+09:00\",[[\"travel\",143]]]",
+          "R15": "[\"RM 204\",\"2027-01-12\",\"airline\",\"2027-01-12T07:19:00+09:00\",[[\"cancelled\",true]]]"
+        },
+        "status": "cancelled"
+      },
+      "calls": [
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.25,
+          "purpose": "Read last completed reminder from Meko"
+        },
+        {
+          "system": "Local",
+          "tool": "verify",
+          "ms": 0.013,
+          "purpose": "Validate source, date, time and duplicate ID"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 2.5,
+          "purpose": "Intake checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.81,
+          "purpose": "Intake records decision 17"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 154.9,
+          "purpose": "Read Intake evidence for the next step"
+        },
+        {
+          "system": "Meko",
+          "tool": "memory_search",
+          "ms": 54.71,
+          "purpose": "Recall the buffer shared by Intake"
+        },
+        {
+          "system": "Meko",
+          "tool": "knowledgebase_search",
+          "ms": 64.54,
+          "purpose": "Verify the earlier arrival rule against the policy"
+        },
+        {
+          "system": "Local",
+          "tool": "schedule",
+          "ms": 0.037,
+          "purpose": "Calculate both arrival deadlines"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 4.78,
+          "purpose": "Planner checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.91,
+          "purpose": "Planner records decision 17"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 9.12,
+          "purpose": "Read Planner evidence for the next step"
+        },
+        {
+          "system": "Local",
+          "tool": "dispatch",
+          "ms": 0.046,
+          "purpose": "Choose the next reminder or suppress a duplicate"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 7.34,
+          "purpose": "Dispatcher checks for an existing turn"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_add_message",
+          "ms": 2.29,
+          "purpose": "Dispatcher records decision 17"
+        },
+        {
+          "system": "Meko",
+          "tool": "conversation_get",
+          "ms": 5.28,
+          "purpose": "Read Dispatcher evidence for the next step"
+        }
+      ],
+      "turns": [
+        {
+          "role": "Intake",
+          "note": "This trip is cancelled. A traffic update cannot restart it."
+        },
+        {
+          "role": "Planner",
+          "note": "The service is cancelled. No arrival target remains."
+        },
+        {
+          "role": "Dispatcher",
+          "note": "This trip is cancelled. A traffic update cannot restart it. No second alert."
+        }
+      ],
+      "recall": {
+        "policy": "Document: policy\nSection: RelayMinute • Airport reminder policy v1\n\nOnly match a ticket when both service and local travel date match. Accept a reported change for 15 minutes. Airline notices may change takeoff or cancel a service. The airport owns the check-in deadline and the road feed owns the drive time. Keep verified values on missing, late, repeated or conflicting notices.\n\nUse the earlier of two arrival targets. First, arrive 180 minutes before takeoff. Second, arrive 10 minutes before the check-in desk closes. Subtract one drive from the earlier target. Never move check-in automatically when the flight is delayed.\n\nMaintain one departure reminder. When time runs out, alert once. A confirmed cancellation retires the plan. A road notice cannot reopen a cancelled trip.",
+        "settings": "RM204 traveller settings. Allow 180 minutes before takeoff. Allow 10 minutes before the check-in desk closes. Accept reports for 15 minutes.",
+        "score": 0.7909790128469467
+      },
+      "tokens": {
+        "generated": 0,
+        "embedding": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "relayminute",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node serve.js",
+    "capture": "node capture.js"
+  }
+}

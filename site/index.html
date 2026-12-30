@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RelayMinute · An airport reminder you can explain</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="identity" href="./" aria-label="RelayMinute home"><span></span>RelayMinute</a>
+  <div class="tools"><span class="demo">Synthetic journey</span><button class="outline" id="audit">Audit report <span>↓</span></button></div>
+</div></header>
+<main class="wrap">
+<div class="route"><span>RM 204 &nbsp; / &nbsp; Seoul &nbsp; · &nbsp; 12 Jan 2027</span><span>All times KST &nbsp; +09</span></div>
+<div class="deck">
+<section class="story" aria-label="Decision explanation">
+  <div class="eyebrow" id="stamp">Loading the captured trace</div>
+  <h1 id="title" aria-live="polite"></h1>
+  <p id="why"></p>
+  <div class="equation" id="math"></div>
+  <div id="counter"></div>
+  <div class="closer">
+    <button id="explain" class="dark">Show evidence <span>↗</span></button>
+    <button id="prev" aria-label="Previous decision">←</button>
+    <button id="next">Next decision →</button>
+  </div>
+</section>
+<aside>
+ <div class="listtitle"><h2>Decision log</h2><span id="pos"></span></div>
+ <div class="feed" id="feed"></div>
+</aside>
+</div>
+<footer><span id="status"></span><button id="replay">↻ &nbsp;Replay from here</button></footer>
+<p class="fine">Fictional notices. Reminder changes run in a simulator. No phone notifications are sent.</p>
+</main>
+<dialog id="panel"><div class="paneltitle"><h2 id="panelheading">Evidence</h2><button id="close" aria-label="Close">×</button></div><div id="inside"></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

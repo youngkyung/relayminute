@@ -1,0 +1,13 @@
+.checkpoint*
+*.log
+*.env
+.env*
+.DS_Store
+node_modules/
+RelayMinute.html
+*.webm
+*.mp4
+*.zip
+*.tar.gz
+work/
+production/

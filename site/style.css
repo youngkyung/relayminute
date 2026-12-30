@@ -1,0 +1,68 @@
+:root{--ink:#192620;--line:#d5d8d0;--muted:#56655e;--accent:#b63d18;--paper:#f7f6f1;--olive:#d2ed95;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{background:none;border:0;cursor:pointer;padding:11px 14px;font-size:14px;font-weight:600;min-height:42px;border-radius:9px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #228164;outline-offset:2px}
+button:not(:disabled):hover{background:#e5e6de}
+header{border-bottom:1px solid var(--line)}
+.wrap{width:min(1150px,92vw);margin:auto}
+.bar,.tools,.route,.listtitle,.closer,footer,.paneltitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:80px}
+.identity{display:flex;gap:11px;align-items:center;font-size:24px;letter-spacing:-1px;font-weight:710}
+.identity span{position:relative;width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);border-right-color:var(--accent)}
+.identity span:before{content:"";display:block;position:absolute;left:10px;bottom:9px;width:6px;height:9px;border-left:2.6px solid;border-bottom:2.6px solid;transform:skewY(20deg)}
+.outline,.closer button:not(.dark){border:1px solid #bcc4bb}
+.outline span,.dark span{margin-left:14px;font-size:17px}
+.tools{gap:25px}
+.demo,.route,.eyebrow,.listtitle span,footer,.fine,.time,.eyelabel{color:var(--muted);font-size:13px;font-weight:520}
+.route,.eyebrow,.eyelabel{font-size:12px;text-transform:uppercase;letter-spacing:1.35px;font-weight:680}
+.route{padding:27px 0 19px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,31%);gap:22px;align-items:stretch}
+.story,aside{background:var(--white);border:1px solid var(--line);border-radius:21px}
+.story{display:flex;flex-direction:column;padding:clamp(24px,3.35vw,46px);min-width:0}
+.eyebrow{color:var(--accent);letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(40px,4.3vw,65px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.049em;margin:18px 0 12px;text-wrap:balance}
+h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
+#why{max-width:610px;font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:#3b4942;text-wrap:pretty}
+.equation{display:flex;gap:18px;padding:25px 0 22px;margin-top:auto;align-items:center;justify-content:space-between}
+.mathcell{min-width:0}.mathcell span{display:block;font-size:13px;font-weight:550;color:var(--muted)}
+.mathcell b{display:block;font-size:clamp(27px,3vw,44px);letter-spacing:-.05em;font-weight:550;font-variant-numeric:tabular-nums;line-height:1.27}
+.operator{font:normal 28px Georgia;color:#788179;margin-top:13px}
+#counter{background:#edf1e5;border-left:3px solid #8ca95e;padding:12px 17px;margin-bottom:26px;color:#35432e;line-height:1.45;font-size:15px}
+#counter strong{font-weight:680}
+.closer{justify-content:flex-start;gap:9px}.closer .dark{color:white;background:var(--ink);margin-right:auto;padding:12px 19px}
+.closer .dark:hover{background:#30563f}
+#prev{font-size:17px}
+aside{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.listtitle{padding:22px 22px 17px;border-bottom:1px solid var(--line)}
+h2{font-size:20px;letter-spacing:-.5px}
+.feed{flex:auto;overflow-y:auto;height:400px;scrollbar-width:thin}
+.feed button{display:flex;text-align:left;gap:17px;align-items:baseline;width:100%;border-radius:0;font-weight:500;padding:15px 20px;border-bottom:1px solid #e9ebe3}
+.feed button[aria-current="step"]{background:var(--ink);color:white}
+.feed button[aria-current="step"] small,.feed button[aria-current="step"] time{color:var(--olive)}
+.feed strong{display:block;font-weight:595;line-height:1.33}
+.feed small,.feed time{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feed small{display:block;margin-top:5px}
+footer{margin:15px 0 0;border-top:1px solid var(--line);padding-top:9px}
+footer button{padding-inline:3px;color:var(--ink)}
+.fine{font-size:12px;margin-bottom:25px}
+dialog{color:var(--ink);background:var(--white);width:min(700px,94%);max-height:88dvh;margin:auto;border:0;border-radius:22px;padding:0;box-shadow:0 20px 100px #0d1d1744}
+dialog::backdrop{background:#142e2688;backdrop-filter:blur(4px)}
+.paneltitle{position:sticky;top:0;padding:16px 28px;background:var(--white);border-bottom:1px solid var(--line);z-index:2}
+.paneltitle button{font-size:26px;padding:0 9px}
+#inside{padding:22px 28px 30px}
+#inside h3{font:normal 30px Georgia;letter-spacing:-.7px;margin:6px 0 13px}
+.step{padding:17px 0;border-bottom:1px solid var(--line)}
+.step b{display:block;margin-bottom:4px}
+#inside p{color:#485950}
+details{margin:18px 0}
+summary{font-weight:600;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--paper);padding:14px}
+.call{display:flex;justify-content:space-between;gap:15px;font-size:13px;margin-top:7px;overflow-wrap:anywhere}.call small{font-size:12px;color:var(--muted);white-space:nowrap}
+#save{margin-top:20px;background:var(--ink);color:white}
+@media(max-width:930px){.deck{grid-template-columns:1fr}.feed{height:238px}.story{min-height:0}.bar{height:70px}.fine{margin-top:6px}}
+@media(max-width:560px){.wrap{width:93%}.demo{display:none}.identity{font-size:20px;gap:6px}.identity span{transform:scale(.83)}.outline{font-size:13px;padding:8px 12px}.outline span{margin-left:3px}.route{letter-spacing:.35px;padding:18px 0 13px;font-size:10px;gap:3px}.story{padding:22px 18px}.eyebrow{font-size:10px;letter-spacing:.45px}h1{font-size:38px;margin:13px 0}#why{font-size:16px}.equation{gap:4px}.mathcell span{font-size:11px}.mathcell b{font-size:25px}.operator{font-size:19px}#counter{font-size:14px;padding:11px 12px;margin-bottom:18px}.closer{gap:5px}.closer button,.closer .dark{font-size:13px;padding:9px}.closer .dark span{margin-left:1px;font-size:14px}.deck{gap:14px}.listtitle{padding:15px 18px}.feed button{padding:13px 18px}footer{flex-wrap:wrap;gap:3px}#inside,.paneltitle{padding:16px}.feed{height:225px}}
+@media(max-width:355px){.closer .dark span,.route span:nth-child(2){display:none}.closer button,.closer .dark{font-size:12px;padding:7px}.mathcell b{font-size:22px}}
